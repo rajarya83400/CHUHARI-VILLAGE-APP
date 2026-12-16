@@ -1,0 +1,141 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "config": {
+      ".read": true,
+      ".write": false
+    },
+
+    "pendingRoles": {
+      ".read": "auth != null",
+      "$emailKey": {
+        ".write": "auth != null && (auth.token.email == root.child('config').child('superAdminEmail').val() || root.child('admins').child(auth.uid).child('role').val() == 'ADMIN' || (newData.val() == null && data.child('email').val() == auth.token.email))"
+      }
+    },
+
+    "admins": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.token.email == root.child('config').child('superAdminEmail').val() || (auth.uid == $uid && root.child('pendingRoles').child(auth.token.email.replace('.', ',')).exists()))"
+      }
+    },
+
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid == $uid || auth.token.email == root.child('config').child('superAdminEmail').val())",
+        "role": {
+          ".validate": "newData.val() == null"
+        },
+        "permissions": {
+          ".validate": "newData.val() == null"
+        }
+      }
+    },
+
+    "userIds": {
+      ".read": "auth != null",
+      "$userId": {
+        ".write": "auth != null && (!data.exists() || data.val() == auth.uid || auth.token.email == root.child('config').child('superAdminEmail').val())"
+      }
+    },
+
+    "villageAds": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == root.child('config').child('superAdminEmail').val()"
+    },
+
+    "vehicles": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+
+    "bookings": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+
+    "schools": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+
+    "schoolInquiries": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+
+    "coachings": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+
+    "coachingInquiries": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+
+    "complaints": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+
+    "news": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+
+    "stores": {
+      ".read": true,
+      "$storeId": {
+        ".write": "auth != null && (auth.token.email == root.child('config').child('superAdminEmail').val() || root.child('admins').child(auth.uid).child('role').val() == 'ADMIN' || root.child('config').child('admins').child('admin1').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin2').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin3').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin4').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin5').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin1').val() == auth.token.email || root.child('config').child('admins').child('admin2').val() == auth.token.email || root.child('config').child('admins').child('admin3').val() == auth.token.email || root.child('config').child('admins').child('admin4').val() == auth.token.email || root.child('config').child('admins').child('admin5').val() == auth.token.email || (data.exists() && data.child('managerUserId').exists() && (data.child('managerUserId').val() == auth.token.email || data.child('managerUserId').val() == root.child('users').child(auth.uid).child('userId').val())))"
+      }
+    },
+
+    "coordinators": {
+      ".read": true,
+      "$coordId": {
+        ".write": "auth != null && (auth.token.email == root.child('config').child('superAdminEmail').val() || root.child('admins').child(auth.uid).child('role').val() == 'ADMIN' || root.child('config').child('admins').child('admin1').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin2').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin3').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin4').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin5').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin1').val() == auth.token.email || root.child('config').child('admins').child('admin2').val() == auth.token.email || root.child('config').child('admins').child('admin3').val() == auth.token.email || root.child('config').child('admins').child('admin4').val() == auth.token.email || root.child('config').child('admins').child('admin5').val() == auth.token.email || (data.exists() && data.child('managerUserId').exists() && (data.child('managerUserId').val() == auth.token.email || data.child('managerUserId').val() == root.child('users').child(auth.uid).child('userId').val())))"
+      }
+    },
+
+    "furnitureProducts": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == root.child('config').child('superAdminEmail').val()"
+    },
+
+    "bazaarItems": {
+      ".read": true,
+      "$itemId": {
+        ".write": "auth != null && (!data.exists() || data.child('sellerUid').val() == auth.uid || auth.token.email == root.child('config').child('superAdminEmail').val() || root.child('admins').child(auth.uid).child('role').val() == 'ADMIN' || root.child('config').child('admins').child('admin1').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin2').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin3').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin4').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin5').val() == root.child('users').child(auth.uid).child('userId').val())"
+      }
+    },
+
+    "serviceProviders": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.email == root.child('config').child('superAdminEmail').val() || root.child('admins').child(auth.uid).child('role').val() == 'ADMIN' || root.child('config').child('admins').child('admin1').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin2').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin3').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin4').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin5').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin1').val() == auth.token.email || root.child('config').child('admins').child('admin2').val() == auth.token.email || root.child('config').child('admins').child('admin3').val() == auth.token.email || root.child('config').child('admins').child('admin4').val() == auth.token.email || root.child('config').child('admins').child('admin5').val() == auth.token.email)"
+    },
+
+    "villageDoctors": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.email == root.child('config').child('superAdminEmail').val() || root.child('admins').child(auth.uid).child('role').val() == 'ADMIN' || root.child('config').child('admins').child('admin1').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin2').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin3').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin4').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin5').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin1').val() == auth.token.email || root.child('config').child('admins').child('admin2').val() == auth.token.email || root.child('config').child('admins').child('admin3').val() == auth.token.email || root.child('config').child('admins').child('admin4').val() == auth.token.email || root.child('config').child('admins').child('admin5').val() == auth.token.email)"
+    },
+
+    "emergencyContacts": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.email == root.child('config').child('superAdminEmail').val() || root.child('admins').child(auth.uid).child('role').val() == 'ADMIN' || root.child('config').child('admins').child('admin1').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin2').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin3').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin4').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin5').val() == root.child('users').child(auth.uid).child('userId').val() || root.child('config').child('admins').child('admin1').val() == auth.token.email || root.child('config').child('admins').child('admin2').val() == auth.token.email || root.child('config').child('admins').child('admin3').val() == auth.token.email || root.child('config').child('admins').child('admin4').val() == auth.token.email || root.child('config').child('admins').child('admin5').val() == auth.token.email)"
+    },
+
+    "galleryPhotos": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+
+    "developerTeam": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == root.child('config').child('superAdminEmail').val()"
+    }
+  }
+}

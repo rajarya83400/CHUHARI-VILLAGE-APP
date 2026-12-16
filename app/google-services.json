@@ -1,0 +1,56 @@
+{
+  "project_info": {
+    "project_number": "1048752250043",
+    "firebase_url": "https://chuhari-village-default-rtdb.firebaseio.com",
+    "project_id": "chuhari-village",
+    "storage_bucket": "chuhari-village.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1048752250043:android:1db7aa3b03ac79357a1d9e",
+        "android_client_info": {
+          "package_name": "com.chuhari.village"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1048752250043-3adq6o6ecau2cegiel3q71qqp6opm7r8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.chuhari.village",
+            "certificate_hash": "d82992a89820961780ad6857bbacf7a3cba30165"
+          }
+        },
+        {
+          "client_id": "1048752250043-gt3k6651ihfh2a8j59c61bjgulsotq0m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.chuhari.village",
+            "certificate_hash": "3921baac268678ff75a74bb6b77602a370edfc6a"
+          }
+        },
+        {
+          "client_id": "1048752250043-eqrmu163r274mnql926vthn3bgn2fse7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCx5LVGEC190qk1Kn_0Sha5Lk7vKezBs1g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1048752250043-eqrmu163r274mnql926vthn3bgn2fse7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
