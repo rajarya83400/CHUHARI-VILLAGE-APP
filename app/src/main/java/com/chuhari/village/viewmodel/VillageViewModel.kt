@@ -539,6 +539,61 @@ class VillageViewModel(application: Application) : AndroidViewModel(application)
         startDataListeners(currentUid = "")
     }
 
+    fun deleteAccount(onResult: (Boolean, BiText) -> Unit) {
+        val user = auth.currentUser
+        val session = _uiState.value.session
+        if (user == null || session == null) {
+            onResult(false, bi("कोई सक्रिय खाता नहीं मिला।", "No active account found."))
+            return
+        }
+        val lastSignIn = user.metadata?.lastSignInTimestamp ?: 0L
+        val isRecentSignIn = lastSignIn > 0L && (System.currentTimeMillis() - lastSignIn) < 4 * 60 * 1000L
+        if (!isRecentSignIn) {
+            onResult(
+                false,
+                bi(
+                    "सुरक्षा के लिए कृपया एक बार लॉगआउट करके दोबारा Google से लॉगिन करें, फिर खाता हटाएं।",
+                    "For security, please sign out, sign back in with Google, and then tap Delete Account."
+                )
+            )
+            return
+        }
+        rtdb.deleteUserProfileAndId(session.uid, session.userId) { rtdbOk ->
+            if (!rtdbOk) {
+                onResult(
+                    false,
+                    bi("खाता डेटा हटाने में समस्या आई। कृपया इंटरनेट जांचकर पुनः प्रयास करें।", "Could not remove account data. Please check your connection and try again.")
+                )
+                return@deleteUserProfileAndId
+            }
+            user.delete()
+                .addOnSuccessListener {
+                    rtdb.clearAllListeners()
+                    activeListenerUid = null
+                    val prev = _uiState.value
+                    _uiState.value = VillageUiState(
+                        language = prev.language,
+                        weather = prev.weather,
+                        isWeatherLoading = prev.isWeatherLoading
+                    )
+                    startDataListeners(currentUid = "")
+                    onResult(
+                        true,
+                        bi("आपका खाता और प्रोफ़ाइल डेटा हमेशा के लिए हटा दिया गया है।", "Your account and profile data have been permanently deleted.")
+                    )
+                }
+                .addOnFailureListener {
+                    onResult(
+                        false,
+                        bi(
+                            "सुरक्षा के लिए कृपया एक बार लॉगआउट करके दोबारा Google से लॉगिन करें, फिर पुनः प्रयास करें।",
+                            "Please sign out and sign back in with Google to finish deleting your account."
+                        )
+                    )
+                }
+        }
+    }
+
     fun setAdminNormalUserView(asNormalUser: Boolean) {
         if (!_uiState.value.isAdminRole) {
             _uiState.update { it.copy(isViewingAsNormalUser = false) }

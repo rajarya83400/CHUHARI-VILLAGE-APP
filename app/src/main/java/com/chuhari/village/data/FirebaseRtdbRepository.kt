@@ -386,6 +386,18 @@ class FirebaseRtdbRepository {
         rootRef.child("users").child(uid).updateChildren(updates)
     }
 
+    fun deleteUserProfileAndId(uid: String, userId: String, onComplete: (Boolean) -> Unit) {
+        val updates = mutableMapOf<String, Any?>(
+            "users/$uid" to null
+        )
+        if (userId.isNotBlank()) {
+            updates["userIds/$userId"] = null
+        }
+        rootRef.updateChildren(updates)
+            .addOnSuccessListener { onComplete(true) }
+            .addOnFailureListener { onComplete(false) }
+    }
+
     fun promoteUserRoleByUserId(
         targetUserIdOrEmail: String,
         newRole: UserRole,

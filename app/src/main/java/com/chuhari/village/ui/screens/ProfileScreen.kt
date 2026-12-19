@@ -71,7 +71,9 @@ fun ProfileScreen(
     onUpdateMyVehicle: (String, String, VehicleType, String, String, String, String, String, String) -> Boolean,
     onDeleteMyVehicle: (String) -> Boolean,
     // Open Developer & Team Screen
-    onOpenDeveloperTeam: () -> Unit = {}
+    onOpenDeveloperTeam: () -> Unit = {},
+    // Play Store mandatory in-app Account Deletion
+    onDeleteAccount: ((Boolean, BiText) -> Unit) -> Unit = {}
 ) {
     val lang = uiState.language
     val context = LocalContext.current
@@ -93,6 +95,8 @@ fun ProfileScreen(
 
     var showEditProfileSheet by remember { mutableStateOf(false) }
     var showSwitchDashboardSheet by remember { mutableStateOf(false) }
+    var showDeleteAccountDialog by remember { mutableStateOf(false) }
+    var isDeletingAccount by remember { mutableStateOf(false) }
     var managingCoachingId by remember { mutableStateOf<String?>(null) }
     var uploadCoachingPhotoId by remember { mutableStateOf<String?>(null) }
     var managingSchoolId by remember { mutableStateOf<String?>(null) }
@@ -795,6 +799,80 @@ fun ProfileScreen(
                 )
             }
         }
+
+        // 8. DELETE ACCOUNT BUTTON (Play Store Account Deletion Policy)
+        item(key = "delete_account_card") {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = androidx.compose.foundation.BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                ProfileActionRow(
+                    icon = Icons.Filled.DeleteForever,
+                    iconBg = Color(0xFFFEE2E2),
+                    iconFg = Color(0xFFB91C1C),
+                    title = bi("खाता हमेशा के लिए हटाएं (Delete Account)", "Delete Account Permanently").get(lang),
+                    subtitle = bi("अपना प्रोफ़ाइल डेटा और लॉगिन खाता स्थायी रूप से डिलीट करें", "Permanently remove your profile data & sign-in account").get(lang),
+                    onClick = { showDeleteAccountDialog = true }
+                )
+            }
+        }
+    }
+
+    if (showDeleteAccountDialog) {
+        AlertDialog(
+            onDismissRequest = { if (!isDeletingAccount) showDeleteAccountDialog = false },
+            icon = {
+                Icon(Icons.Filled.DeleteForever, contentDescription = null, tint = Color(0xFFB91C1C), modifier = Modifier.size(36.dp))
+            },
+            title = {
+                Text(
+                    text = bi("खाता हमेशा के लिए हटाएं?", "Delete Account Permanently?").get(lang),
+                    fontWeight = FontWeight.ExtraBold
+                )
+            },
+            text = {
+                Text(
+                    text = bi(
+                        "इससे आपका नाम, फ़ोन नंबर, वार्ड/पता, Unique User ID और Google लॉगिन लिंक हमेशा के लिए हटा दिया जाएगा। इसे वापस नहीं किया जा सकता।",
+                        "This permanently deletes your profile details (name, phone, ward/address, Unique User ID) and removes your sign-in account. This action cannot be undone."
+                    ).get(lang),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        isDeletingAccount = true
+                        onDeleteAccount { ok, msg ->
+                            isDeletingAccount = false
+                            showDeleteAccountDialog = false
+                            Toast.makeText(context, msg.get(lang), Toast.LENGTH_LONG).show()
+                        }
+                    },
+                    enabled = !isDeletingAccount,
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB91C1C), contentColor = Color.White),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    if (isDeletingAccount) {
+                        CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(8.dp))
+                    }
+                    Text(bi("हाँ, खाता हटाएं", "Delete Account").get(lang), fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showDeleteAccountDialog = false },
+                    enabled = !isDeletingAccount
+                ) {
+                    Text(bi("रद्द करें", "Cancel").get(lang))
+                }
+            }
+        )
     }
 
     // Switch Dashboard Sheet

@@ -320,7 +320,8 @@ private fun AdminPanelAppHost(
                 onToggleVehicleAvailability = viewModel::toggleVehicleAvailability,
                 onUpdateMyVehicle = viewModel::updateMyVehicle,
                 onDeleteMyVehicle = viewModel::deleteMyVehicle,
-                onOpenDeveloperTeam = { navController.navigate("developer_team") { launchSingleTop = true } }
+                onOpenDeveloperTeam = { navController.navigate("developer_team") { launchSingleTop = true } },
+                onDeleteAccount = viewModel::deleteAccount
             )
         }
         composable("developer_team") {
@@ -574,7 +575,8 @@ private fun NormalUserAppHost(
                         onToggleVehicleAvailability = viewModel::toggleVehicleAvailability,
                         onUpdateMyVehicle = viewModel::updateMyVehicle,
                         onDeleteMyVehicle = viewModel::deleteMyVehicle,
-                        onOpenDeveloperTeam = { navigateTo("developer_team") }
+                        onOpenDeveloperTeam = { navigateTo("developer_team") },
+                        onDeleteAccount = viewModel::deleteAccount
                     )
                 }
                 composable("developer_team") {
